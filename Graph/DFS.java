@@ -14,8 +14,8 @@ class Solution {
     public void  Helper(ArrayList<ArrayList<Integer>> adj, int curr, boolean[] visited,
     ArrayList<Integer> ans){
        
-        ans.add(curr);
         visited[curr]=true;
+        ans.add(curr);
         
         //call for its neighbous
         for(int i=0;i<adj.get(curr).size();i++){
@@ -28,3 +28,4 @@ class Solution {
         
     }
 }
+
