@@ -1,5 +1,9 @@
 //TC:O(V+E) V or E , the greater one controls the bfs Tc
 //SC:O(V)
+// You're adding every neighbor to the queue, even if it has already been visited.
+// You check visited[curr] only after removing an element from the queue.
+// This still works for correctness in a finite graph, but it can insert duplicate vertices many times, making the algorithm inefficient.
+//Mark a vertex as visited when you add it to the queue, not when you remove it.
 
 class Solution {
     public ArrayList<Integer> bfs(ArrayList<ArrayList<Integer>> adj) {
@@ -31,14 +35,7 @@ class Solution {
     }
 }
 
-
-
-
-
-
-
-
-
+=====================================================================================================================================
 class Solution {
     public ArrayList<Integer> bfs(ArrayList<ArrayList<Integer>> adj) {
 
