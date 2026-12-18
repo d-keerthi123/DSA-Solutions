@@ -57,3 +57,62 @@ class Solution {
         return true;
     }
 }
+==============================================================================================================================================
+//DFS
+
+
+class Solution {
+    public boolean dfs( ArrayList<ArrayList<Integer>> adj,int curr, int color[],int currColor){
+
+        color[curr]=currColor;
+
+        for(int i=0;i<adj.get(curr).size();i++){
+            int n=adj.get(curr).get(i);
+
+            if(color[n]==color[curr]){
+                return false;
+            }
+            //node not visited
+            if(color[n]==-1){
+                color[n]=1-color[curr];
+                if(dfs(adj,n,color,color[n])==false){
+                    return false;
+                }
+            }
+
+            
+        }
+
+        return true;
+    }
+
+
+    public boolean isBipartite(int[][] graph) {
+        int V=graph.length;
+
+        ArrayList<ArrayList<Integer>> adj=new ArrayList<>();
+
+        for(int i=0;i<V;i++){
+            adj.add(new ArrayList<>());
+        }
+
+        for(int i=0; i<graph.length; i++){
+            for(int j=0; j<graph[i].length; j++){
+                adj.get(i).add(graph[i][j]);
+            }
+        }
+
+        int color[]=new int[V];
+        Arrays.fill(color,-1);
+
+        for(int i=0;i<V;i++){
+            if(color[i]==-1){
+                if(dfs(adj,i,color,0)==false){
+                    return false;
+                }
+            }
+        }
+
+        return true;
+    }
+}
